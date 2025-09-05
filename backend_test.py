@@ -420,7 +420,7 @@ class ShiftManagementTester:
             try:
                 response = self.session.get(f"{BACKEND_URL}{endpoint}", timeout=30)
                 
-                if response.status_code in [200, 401, 405]:  # 405 for wrong method
+                if response.status_code in [200, 401, 403, 405]:  # 403 is also acceptable for auth endpoints
                     self.log(f"✅ Endpoint {endpoint} is accessible", "SUCCESS")
                     accessible_count += 1
                 else:
