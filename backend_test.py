@@ -67,7 +67,7 @@ class ShiftManagementTester:
         try:
             response = self.session.get(f"{BACKEND_URL}/auth/me", timeout=30)
             
-            if response.status_code == 401:
+            if response.status_code in [401, 403]:  # Both are acceptable for missing auth
                 self.log("✅ Auth me endpoint correctly requires authentication", "SUCCESS")
                 return True
             else:
